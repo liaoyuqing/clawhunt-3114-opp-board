@@ -1,0 +1,45 @@
+﻿# cmd: npx vitest run
+
+ RUN  v3.2.4 E:/AI接单/Clawhunt-5/delivery/work/3114/app/publish-r1
+
+ ✓ tests/flow.test.ts > 拖拽流转：成功路径 > 拖到下一阶段会更新阶段并把停留天数重置为 0 3ms
+ ✓ tests/flow.test.ts > 拖拽流转：成功路径 > 拖拽失败时返回原始数组，调用方可直接回弹 1ms
+ ✓ tests/flow.test.ts > 拖拽流转：关闭与撮合 > 未选关闭原因时拒绝落库 0ms
+ ✓ tests/flow.test.ts > 拖拽流转：关闭与撮合 > 选择原因后写入关闭原因并进入已关闭列 0ms
+ ✓ tests/flow.test.ts > 拖拽流转：关闭与撮合 > 撮合成功缺少形式或日期时拒绝落库 0ms
+ ✓ tests/flow.test.ts > 拖拽流转：关闭与撮合 > 撮合成功写入成功形式与日期 1ms
+ ✓ tests/flow.test.ts > 拖拽流转：禁止与回弹 > 从「已关闭」拖回其他列被拒绝并给出禁止提示 0ms
+ ✓ tests/flow.test.ts > 拖拽流转：禁止与回弹 > 同列拖放不产生变更 0ms
+ ✓ tests/flow.test.ts > 拖拽流转：禁止与回弹 > 保存失败回弹状态：卡片仍在原列、提示文案与动画时长固定 0ms
+ ✓ tests/board.test.ts > 停留天数计算 > 按日历日计算天数差，跨月也正确 2ms
+ ✓ tests/board.test.ts > 停留天数计算 > 停留天数为负时归零，避免脏数据显示负数 0ms
+ ✓ tests/board.test.ts > 停留天数计算 > stayDays 以进入当前阶段日期为准 0ms
+ ✓ tests/board.test.ts > 停留天数计算 > 超过 14 天才算超期，14 天整不超期（边界） 0ms
+ ✓ tests/board.test.ts > 停留天数计算 > isStaleCard 与卡片数据联动：13 天不红、15 天标红 0ms
+ ✓ tests/board.test.ts > 样例数据与列计数 > 样例卡片不少于 18 张且 id 唯一 0ms
+ ✓ tests/board.test.ts > 样例数据与列计数 > 6 个阶段都有卡片，且需求类型/价值等级取值合法 2ms
+ ✓ tests/board.test.ts > 样例数据与列计数 > stageCounts 之和等于卡片总数，单列计数与筛选结果一致 1ms
+ ✓ tests/board.test.ts > 样例数据与列计数 > 样例中同时存在超期与刚好 14 天的卡片（用于 AC3 截图与边界断言） 1ms
+ ✓ tests/board.test.ts > 筛选与「只看我的」 > 按负责员工筛选 0ms
+ ✓ tests/board.test.ts > 筛选与「只看我的」 > 按需求类型筛选 1ms
+ ✓ tests/board.test.ts > 筛选与「只看我的」 > 「只看我的」仅保留当前登录员工的商机 0ms
+ ✓ tests/board.test.ts > 筛选与「只看我的」 > 员工 + 类型 + 只看我的 组合筛选为交集 0ms
+ ✓ tests/board.test.ts > 筛选与「只看我的」 > matchesFilters 对不匹配的卡片返回 false 0ms
+ ✓ tests/board.test.ts > 拖拽合法性判定 > 已关闭列不允许拖出，其余阶段允许 0ms
+ ✓ tests/board.test.ts > 拖拽合法性判定 > 同列拖放与「已关闭」作为起点都判定为非法 0ms
+ ✓ tests/board.test.ts > 拖拽合法性判定 > 落点类型区分普通流转 / 关闭 / 撮合成功 0ms
+ ✓ tests/board.test.ts > 弹框必填校验 > 关闭原因必须是 4 个选项之一，未选或非法值都不通过 1ms
+ ✓ tests/board.test.ts > 弹框必填校验 > 撮合结果必填成功形式 + 合法日期 0ms
+ ✓ tests/board.test.ts > 弹框必填校验 > 空看板判定 0ms
+ ✓ tests/app.test.tsx > 看板渲染（AC1） > 渲染 6 列，每列列头有数量且总数与样例一致 198ms
+ ✓ tests/app.test.tsx > 看板渲染（AC1） > 超期卡片带红色停留天数样式，未超期不带 88ms
+ ✓ tests/app.test.tsx > 视图切换与筛选 > 切到列表视图后看板隐藏、列表出现 140ms
+ ✓ tests/app.test.tsx > 视图切换与筛选 > 「只看我的」把看板收窄到当前员工的商机 68ms
+ ✓ tests/app.test.tsx > 已关闭卡片不可拖拽（AC4 前置） > 已关闭卡片标记 draggable=false，且带禁止拖出提示 78ms
+
+ Test Files  3 passed (3)
+      Tests  34 passed (34)
+   Start at  14:11:39
+   Duration  14.64s (transform 481ms, setup 0ms, collect 2.05s, tests 599ms, environment 16.71s, prepare 1.60s)
+
+EXIT=0

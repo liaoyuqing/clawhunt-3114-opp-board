@@ -1,0 +1,36 @@
+{
+  "name": "wb-opp-board-3114",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4414 --strictPort",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4415 --strictPort",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "shots": "playwright test e2e/board.spec.ts e2e/ac-states.spec.ts",
+    "negative": "node scripts/negative-check.mjs"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/react": "16.1.0",
+    "@types/react": "18.3.12",
+    "@types/node": "24.10.1",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "5.0.4",
+    "jsdom": "25.0.1",
+    "typescript": "5.6.3",
+    "vite": "7.1.12",
+    "vitest": "3.2.4"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true
+  }
+}

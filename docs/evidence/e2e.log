@@ -1,0 +1,29 @@
+﻿# cmd: npx playwright test --reporter=list
+node.exe : [WebServer] (node:3708) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+At line:1 char:1
++ & "E:\node-v26/node.exe" "E:\node-v26/node_modules/npm/bin/npx-cli.js ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([WebServer] (no... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:33388) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 10 tests using 1 worker
+
+(node:24260) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 e2e\ac-states.spec.ts:12:1 › AC 状态测量并生成 docs/evidence/ac-states.log (4.2s)
+  ok  2 e2e\board.spec.ts:7:1 › AC1 看板六列齐全，列头显示数量，样例卡片 20 张 (1.3s)
+  ok  3 e2e\board.spec.ts:32:1 › AC3 停留超过 14 天的卡片显示红色停留天数 (983ms)
+  ok  4 e2e\board.spec.ts:72:1 › AC2 拖到「已关闭」弹出关闭原因框，4 个原因可见且必选 (2.7s)
+  ok  5 e2e\board.spec.ts:107:1 › 撮合成功需记录成功形式与日期 (2.0s)
+  ok  6 e2e\board.spec.ts:129:1 › AC4 从「已关闭」拖回显示禁止提示与禁止光标 (1.9s)
+  ok  7 e2e\board.spec.ts:143:1 › AC4 保存失败时卡片回弹并提示 (2.1s)
+  ok  8 e2e\board.spec.ts:162:1 › 筛选：负责员工、需求类型、「只看我的」与空列占位 (1.7s)
+  ok  9 e2e\board.spec.ts:184:1 › 看板 / 列表视图切换，列表同样标注超期 (1.3s)
+  ok 10 e2e\board.spec.ts:198:1 › 加载、报错、空看板三种状态 (3.2s)
+
+  10 passed (36.6s)
+EXIT=0

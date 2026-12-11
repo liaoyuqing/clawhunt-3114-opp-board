@@ -1,0 +1,14 @@
+# cmd: npx playwright test e2e/board.spec.ts e2e/ac-states.spec.ts
+# source: playwright chromium 1440x900 dsf=1.5 真实拖拽，实测值取自运行中的 DOM
+AC1 | 六列与列头数量 | 期望=6列,列头数量=列内卡片数,样例卡>=18 | 实测=columns=6,cards=20,counts=5/4/4/3/2/2 | 证据=docs/screenshots/02-column-counts.png | PASS
+AC1 | 卡片字段完整且不显示金额 | 期望=标题/需求方/供给方待匹配/类型/价值/头像/停留天数,无金额 | 实测=title=工业设计资源对接，寻外观设计团队,demandOrg=磐石精工,pending=true,type=合作,value=价值 中,owner=林泽宇,days=停留 17 天,hasMoney=false | 证据=docs/screenshots/04-card-anatomy.png | PASS
+AC3 | 停留>14天红色停留天数 | 期望=超期卡文字为红色rgb(220,38,38),14天及以下不红 | 实测=stale=6张全部rgb(220,38,38),boundary=OPP-2384:14天不红,OPP-2394:13天不红 | 证据=docs/screenshots/03-stale-red-days.png | PASS
+AC2 | 拖到已关闭弹出关闭原因框 | 期望=弹框可见,4个原因可见,未选原因确认不落库 | 实测=dialog=visible,reasons=需求取消/无合适资源/对方拒绝/其他,confirmWithoutReason=hint:请先选择关闭原因,dialogStillOpen=true | 证据=docs/screenshots/05-close-dialog.png | PASS
+AC2 | 选择原因后关闭落库 | 期望=卡片进入已关闭并带原因,已关闭列计数+1 | 实测=stage=closed,tag=关闭：无合适资源,closedCount=3(原2) | 证据=docs/screenshots/08-close-result.png | PASS
+AC2 | 拖到撮合成功弹出结果记录框 | 期望=5种成功形式+日期必填,确认后卡片带结果 | 实测=forms=5,date=2026-12-11,tag=合作签约 · 2026-12-11 | 证据=docs/screenshots/09-match-dialog.png | PASS
+AC4 | 已关闭拖回显示禁止 | 期望=禁止光标+提示+卡片不移动 | 实测=cursor=not-allowed,toast=已关闭的商机不能拖回其他阶段,stage=closed,lastDrop=blocked | 证据=docs/screenshots/11-closed-drag-forbidden.png | PASS
+AC4 | 保存失败回弹 | 期望=卡片回到原列并提示保存失败 | 实测=toast=保存失败，卡片已回到原阶段,stage=registered,lastDrop=failed,banner=visible | 证据=docs/screenshots/12-save-failure-rollback.png | PASS
+REQ | 筛选与空列占位 | 期望=只看我的=5张且已关闭列空占位 | 实测=visible=5,emptyClosed=true | 证据=docs/screenshots/15-only-mine-empty-column.png | PASS
+REQ | 看板/列表视图切换 | 期望=列表20行且超期标注 | 实测=rows=20,OPP-2388=17天超期 | 证据=docs/screenshots/16-list-view.png | PASS
+REQ | 加载/报错/空看板 | 期望=三种状态均可切换 | 实测=loading=true,error=true,empty=true | 证据=docs/screenshots/17-loading.png | PASS
+EXIT=0

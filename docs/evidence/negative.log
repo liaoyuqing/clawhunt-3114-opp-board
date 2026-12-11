@@ -1,0 +1,9 @@
+﻿# cmd: npm run negative
+# 说明：对源码做两个故意变异，确认单测会失败（失败长相），随后还原并复跑
+
+[negative] M1 停留天数边界：days > threshold 改成 days >= threshold | cmd=vitest run tests/board.test.ts | exit=1 | FAILED_AS_EXPECTED | firstFail=FAIL  tests/board.test.ts > 停留天数计算 > 超过 14 天才算超期，14 天整不超期（边界）
+[negative] M2 禁止拖回：canDragFrom 对已关闭也返回 true | cmd=vitest run tests/flow.test.ts | exit=1 | FAILED_AS_EXPECTED | firstFail=FAIL  tests/flow.test.ts > 拖拽流转：禁止与回弹 > 从「已关闭」拖回其他列被拒绝并给出禁止提示
+[negative] RESTORE 还原后全量单测 | cmd=vitest run | exit=0 | PASS | tests_passed=34
+[negative] ALL_MUTANTS_CAUGHT
+
+EXIT=0
