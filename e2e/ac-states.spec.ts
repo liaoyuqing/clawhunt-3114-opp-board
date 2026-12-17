@@ -7,7 +7,7 @@ import { dragCardTo, openBoard } from './helpers';
  * 写成机器可读的 docs/evidence/ac-states.log。
  * 文件最后一行 EXIT=0 只有在全部测量与断言通过后才会写入；任何一步失败写 EXIT=1。
  */
-const CMD = '# cmd: npx playwright test e2e/board.spec.ts e2e/ac-states.spec.ts';
+const CMD = '# cmd: npx playwright test --reporter=list';
 
 test('AC 状态测量并生成 docs/evidence/ac-states.log', async ({ page }) => {
   const lines: string[] = [CMD, '# source: playwright chromium 1440x900 dsf=1.5 真实拖拽，实测值取自运行中的 DOM'];
@@ -39,12 +39,31 @@ test('AC 状态测量并生成 docs/evidence/ac-states.log', async ({ page }) =>
         avatar: Boolean(card.querySelector('.avatar')),
         owner: (card.querySelector('.card__owner')?.textContent ?? '').trim(),
         days: (card.querySelector('.card__days')?.textContent ?? '').trim(),
-        hasMoney: /[¥$]|元|万元/.test(text),
+        // 返修 #3：金额守卫扩到货币符号、元、以及「数字（含小数/千分位）+ 万或亿」，如 5000 万、1.2 亿。
+        hasMoney: /[¥￥$＄]|\d[\d,，]*(?:\.\d+)?\s*(?:元|万|亿)|[零一二两三四五六七八九十百千万亿仟佰拾]+(?:万|亿)/u.test(text),
       };
     });
-    if (!fields.title || !fields.demandOrg || !fields.avatar || fields.hasMoney) {
-      throw new Error(`card fields mismatch: ${JSON.stringify(fields)}`);
+    // 返修 #3：逐张扫描全部 20 张卡片的可见文本（题名/企业/类型/价值/负责人/停留天数），而非只测一张卡。
+    const money = await page.evaluate(() => {
+      const re = /[¥￥$＄]|\d[\d,，]*(?:\.\d+)?\s*(?:元|万|亿)|[零一二两三四五六七八九十百千万亿仟佰拾]+(?:万|亿)/u;
+      const cards = Array.from(document.querySelectorAll('[data-card-id]')) as HTMLElement[];
+      const hits = cards.filter((node) => re.test(node.innerText ?? '')).map((node) => node.dataset.cardId ?? '');
+      const title = (id: string) => (document.querySelector(`[data-testid="card-${id}"] .card__title`)?.textContent ?? '').trim();
+      return {
+        cards: cards.length,
+        titles: cards.filter((node) => (node.querySelector('.card__title')?.textContent ?? '').trim().length > 0).length,
+        hits,
+        guard: re.source,
+        title2408: title('OPP-2408'),
+        title2381: title('OPP-2381'),
+      };
+    });
+    if (!fields.title || !fields.demandOrg || !fields.avatar || fields.hasMoney || money.cards !== 20 || money.titles !== 20 || money.hits.length > 0) {
+      throw new Error(`card fields mismatch: ${JSON.stringify({ fields, money })}`);
     }
+    lines.push(
+      `AC1 | 全部卡片不显示金额 | 期望=20张卡片可见文本均不命中货币符号/元/数字+万或亿,两张涉事标题已改写 | 实测=cards=${money.cards},titles=${money.titles},hits=${money.hits.length},byCardHasMoney=${fields.hasMoney},guard=${money.guard},OPP-2408=${money.title2408},OPP-2381=${money.title2381} | 证据=docs/screenshots/01-board-overview.png | PASS`,
+    );
     lines.push(
       `AC1 | 卡片字段完整且不显示金额 | 期望=标题/需求方/供给方待匹配/类型/价值/头像/停留天数,无金额 | 实测=title=${fields.title},demandOrg=${fields.demandOrg},pending=${fields.pending},type=${fields.type},value=${fields.value},owner=${fields.owner},days=${fields.days},hasMoney=${fields.hasMoney} | 证据=docs/screenshots/04-card-anatomy.png | PASS`,
     );

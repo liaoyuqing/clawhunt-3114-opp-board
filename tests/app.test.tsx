@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import App from '../src/App';
 import { SEED_OPPORTUNITIES } from '../src/data/seed';
 import { STAGES, stayDays, isStale, DEMO_TODAY } from '../src/lib/board';
+import { containsMoney, findMoney } from '../src/lib/money';
 
 afterEach(cleanup);
 
@@ -76,5 +77,26 @@ describe('已关闭卡片不可拖拽（AC4 前置）', () => {
       expect(node.dataset.draggable).toBe('false');
     }
     expect(within(closedColumn).getByTestId('card-locked-OPP-2342')).toBeTruthy();
+  });
+});
+
+describe('金额守卫（返修 #3）', () => {
+  it('看板 20 张卡片的可见文本不含任何金额，价值徽标只显示 高 / 中 / 低', () => {
+    render(<App />);
+    const board = screen.getByTestId('board');
+    expect(findMoney(board.textContent ?? '')).toEqual([]);
+    for (const item of SEED_OPPORTUNITIES) {
+      const value = screen.getByTestId(`card-value-${item.id}`).textContent ?? '';
+      expect(value).toMatch(/^价值 [高中低]$/);
+    }
+    expect(screen.getAllByTestId(/^card-value-/)).toHaveLength(SEED_OPPORTUNITIES.length);
+  });
+
+  it('列表视图 20 行的可见文本同样不含金额', () => {
+    render(<App />);
+    fireEvent.click(screen.getByTestId('view-list'));
+    const list = screen.getByTestId('list-view');
+    expect(containsMoney(list.textContent ?? '')).toBe(false);
+    expect(screen.getAllByTestId(/^row-OPP-/)).toHaveLength(SEED_OPPORTUNITIES.length);
   });
 });

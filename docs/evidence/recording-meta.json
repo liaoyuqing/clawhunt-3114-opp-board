@@ -1,0 +1,71 @@
+{
+  "recordedAt": "2026-12-17T04:26:35.192Z",
+  "durationMsApprox": 37788,
+  "viewport": {
+    "width": 1440,
+    "height": 1100
+  },
+  "deviceScaleFactor": 1,
+  "sourceArtifact": "site/index.html",
+  "openedVia": "file://",
+  "httpRequests": 0,
+  "pageErrors": 0,
+  "reasons": [
+    "需求取消",
+    "无合适资源",
+    "对方拒绝",
+    "其他"
+  ],
+  "final": {
+    "stage": "closed",
+    "tag": "关闭：无合适资源",
+    "closedCount": "3",
+    "registeredCount": "4"
+  },
+  "webm": {
+    "path": "docs/recordings/close-reason-flow.webm",
+    "bytes": 8663521
+  },
+  "mp4": {
+    "path": "docs/recordings/close-reason-flow.mp4",
+    "bytes": 1538033
+  },
+  "timelineMsFromScriptStart": [
+    {
+      "atMs": 2581,
+      "caption": "① 初始看板：6 列 · 20 张；把「需求登记」的 OPP-2411 拖到「已关闭」"
+    },
+    {
+      "atMs": 6955,
+      "caption": "② 拖到「已关闭」→ 弹出关闭原因框；4 个原因选项可见：需求取消 / 无合适资源 / 对方拒绝 / 其他"
+    },
+    {
+      "atMs": 12970,
+      "caption": "③ 不选原因，直接点「确认关闭」"
+    },
+    {
+      "atMs": 14823,
+      "caption": "③ 不选原因点确认被拦下：红字提示「请先选择关闭原因」，弹框仍在，卡片未移动"
+    },
+    {
+      "atMs": 18356,
+      "caption": "④ 点选原因「无合适资源」"
+    },
+    {
+      "atMs": 19361,
+      "caption": "④ 已选中「无合适资源」：提示变为「已选：无合适资源」"
+    },
+    {
+      "atMs": 22278,
+      "caption": "⑤ 点「确认关闭」：卡片进入「已关闭」列，并带「关闭：无合适资源」标签"
+    },
+    {
+      "atMs": 25115,
+      "caption": "⑤ 结果：已关闭列 2→3，卡片带标签「关闭：无合适资源」；需求登记列 5→4，卡片在「已关闭」列最上方"
+    },
+    {
+      "atMs": 27732,
+      "caption": "✓ 全流程完成：拖到已关闭 → 4 个原因可见 → 未选被拦 → 选「无合适资源」确认 → 进入已关闭列并带原因标签"
+    }
+  ]
+}

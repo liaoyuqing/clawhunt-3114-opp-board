@@ -1,6 +1,7 @@
-# cmd: npx playwright test e2e/board.spec.ts e2e/ac-states.spec.ts
+# cmd: npx playwright test --reporter=list
 # source: playwright chromium 1440x900 dsf=1.5 真实拖拽，实测值取自运行中的 DOM
 AC1 | 六列与列头数量 | 期望=6列,列头数量=列内卡片数,样例卡>=18 | 实测=columns=6,cards=20,counts=5/4/4/3/2/2 | 证据=docs/screenshots/02-column-counts.png | PASS
+AC1 | 全部卡片不显示金额 | 期望=20张卡片可见文本均不命中货币符号/元/数字+万或亿,两张涉事标题已改写 | 实测=cards=20,titles=20,hits=0,byCardHasMoney=false,guard=[¥￥$＄]|\d[\d,，]*(?:\.\d+)?\s*(?:元|万|亿)|[零一二两三四五六七八九十百千万亿仟佰拾]+(?:万|亿),OPP-2408=A 轮融资进行中，寻产业资本领投,OPP-2381=新材料产线扩产，寻长期资本支持 | 证据=docs/screenshots/01-board-overview.png | PASS
 AC1 | 卡片字段完整且不显示金额 | 期望=标题/需求方/供给方待匹配/类型/价值/头像/停留天数,无金额 | 实测=title=工业设计资源对接，寻外观设计团队,demandOrg=磐石精工,pending=true,type=合作,value=价值 中,owner=林泽宇,days=停留 17 天,hasMoney=false | 证据=docs/screenshots/04-card-anatomy.png | PASS
 AC3 | 停留>14天红色停留天数 | 期望=超期卡文字为红色rgb(220,38,38),14天及以下不红 | 实测=stale=6张全部rgb(220,38,38),boundary=OPP-2384:14天不红,OPP-2394:13天不红 | 证据=docs/screenshots/03-stale-red-days.png | PASS
 AC2 | 拖到已关闭弹出关闭原因框 | 期望=弹框可见,4个原因可见,未选原因确认不落库 | 实测=dialog=visible,reasons=需求取消/无合适资源/对方拒绝/其他,confirmWithoutReason=hint:请先选择关闭原因,dialogStillOpen=true | 证据=docs/screenshots/05-close-dialog.png | PASS

@@ -1,5 +1,4 @@
-﻿# cmd: npm run build
-
+# cmd: npm run build
 > wb-opp-board-3114@1.0.0 build
 > tsc -b && vite build
 
@@ -7,9 +6,11 @@ vite v7.1.12 building for production...
 transforming...
 ✓ 40 modules transformed.
 rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-BY62cImj.js
+[plugin vite:singlefile] Inlining: style-BgcJREBe.css
 computing gzip size...
-dist/index.html                   0.43 kB │ gzip:  0.33 kB
-dist/assets/index-BgcJREBe.css   18.10 kB │ gzip:  4.72 kB
-dist/assets/index-CThhKL4j.js   178.78 kB │ gzip: 57.27 kB
-✓ built in 542ms
+site/index.html  197.26 kB │ gzip: 62.19 kB
+✓ built in 1.21s
 EXIT=0

@@ -1,0 +1,11 @@
+# cmd: FFMPEG_PATH=<local ffmpeg.exe> node scripts/record-demo.mjs
+# tool: node v22.22.2 / npm 11.12.1 / playwright chromium (headless)
+# source: file:// site/index.html （交付单文件，非开发服务器）；viewport 1440x1100 dsf=1；httpRequests=0；pageErrors=0
+record | webm | codec=vp9 | 1440x1100 | 25fps | frames=758 | duration=30.320000s | bytes=8663521 | sha256=89B56CC83DCA4B7E9E2D0AA6531725ABE30569A2A382D2550D86CA3E377A1F5D
+record | mp4  | codec=h264 | 1440x1100 | 25fps | frames=758 | duration=30.320000s | bytes=1538033 | sha256=98F10CC9BF614E6BAA28F74C32A08012E553DC7BD74DE6E069FA583AE810F835
+record | reasons=需求取消/无合适资源/对方拒绝/其他 | confirmWithoutReason=hint:请先选择关闭原因 | final=stage:closed,tag:关闭：无合适资源,closedCount=3,registeredCount=4
+record | frames reviewed=6 | docs/recordings/frames/01-initial-board.jpg … 06-final-summary.jpg
+record | timeline: 01-initial-board=2.5s | 02-close-dialog-four-reasons=6.2s | 03-confirm-without-reason=15.8s | 04-reason-selected=20.5s | 05-closed-result-with-toast=24.2s | 06-final-summary=29.5s
+record | caption overlay and pointer halo are injected only in the recording script; app source and built site/index.html are unchanged
+# machine-readable timeline: docs/evidence/recording-meta.json
+EXIT=0

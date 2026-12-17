@@ -25,6 +25,7 @@ import {
   VALUE_LEVELS,
 } from '../src/lib/board';
 import { CURRENT_USER_ID, EMPLOYEES, SEED_OPPORTUNITIES } from '../src/data/seed';
+import { MONEY_PATTERN, containsMoney, findMoney } from '../src/lib/money';
 
 const card = (patch: Partial<Opportunity> = {}): Opportunity => ({
   id: 'OPP-T01',
@@ -190,5 +191,68 @@ describe('弹框必填校验', () => {
   it('空看板判定', () => {
     expect(isEmptyBoard([])).toBe(true);
     expect(isEmptyBoard(SEED_OPPORTUNITIES)).toBe(false);
+  });
+});
+
+/** 递归收集对象里的全部字符串（商机卡标题、企业、类型、标签、结果等）。 */
+function collectStrings(value: unknown, out: string[] = []): string[] {
+  if (typeof value === 'string') out.push(value);
+  else if (Array.isArray(value)) value.forEach((item) => collectStrings(item, out));
+  else if (value && typeof value === 'object') Object.values(value).forEach((item) => collectStrings(item, out));
+  return out;
+}
+
+describe('金额守卫：卡片不显示金额（返修 #3）', () => {
+  it('金额正则能抓到 万 / 亿 写法以及货币符号与元', () => {
+    const samples = [
+      'A 轮融资 5000 万，寻产业资本领投',
+      '新材料产线扩产融资 1.2 亿',
+      '1.2亿元',
+      '5,000.00 万',
+      '预算 300 元',
+      '贰仟万元',
+      '融资五千万元',
+      '¥ 1200',
+      '￥99',
+      '$5',
+    ];
+    for (const sample of samples) {
+      expect(containsMoney(sample), sample).toBe(true);
+      expect(findMoney(sample).length, sample).toBeGreaterThan(0);
+    }
+    expect(MONEY_PATTERN.source).toContain('元|万|亿');
+  });
+
+  it('数量词、人数、月数、含「元」字的虚构企业名与改写后的两张标题不会被误报', () => {
+    for (const sample of [
+      '启元新材',
+      '磐石资本',
+      '园区活动场地年度合作',
+      '仓储机器人试点采购 20 台',
+      '招聘跨境电商运营负责人 1 名',
+      '展厅空间短期租赁 3 个月',
+      '人才公寓整体租赁 120 间',
+      '新材料产线扩产，寻长期资本支持',
+      'A 轮融资进行中，寻产业资本领投',
+    ]) {
+      expect(containsMoney(sample), sample).toBe(false);
+    }
+  });
+
+  it('逐张扫描全部样例卡的所有字符串字段，金额命中为 0', () => {
+    const scannedCards = SEED_OPPORTUNITIES.length;
+    let scannedStrings = 0;
+    const hits: string[] = [];
+    for (const item of SEED_OPPORTUNITIES) {
+      for (const value of collectStrings(item)) {
+        scannedStrings += 1;
+        if (containsMoney(value)) hits.push(`${item.id}:${value}`);
+      }
+    }
+    expect(scannedCards).toBeGreaterThanOrEqual(18);
+    expect(scannedStrings).toBeGreaterThan(0);
+    expect(hits).toEqual([]);
+    expect(containsMoney(SEED_OPPORTUNITIES.find((item) => item.id === 'OPP-2408')!.title)).toBe(false);
+    expect(containsMoney(SEED_OPPORTUNITIES.find((item) => item.id === 'OPP-2381')!.title)).toBe(false);
   });
 });

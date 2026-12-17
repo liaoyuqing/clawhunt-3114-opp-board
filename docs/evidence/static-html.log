@@ -1,0 +1,13 @@
+# cmd: node scripts/verify-static.mjs
+# verify-static: site/index.html 自包含与数据一致性
+STATIC | files=index.html | bytes=197263 | scriptTags=2(src=0) | styleTags=1 | linkWithHref=0 | refsMainTsx=0 | oldMoneyTitles=0 | newTitles=2
+  [PASS] site 目录只有一个文件 index.html
+  [PASS] 文件大小 > 150000 字节
+  [PASS] 无指向 TS 源码的开发入口
+  [PASS] 无外链 script src
+  [PASS] 无外链 link href
+  [PASS] 至少 1 个内联 script 与 1 个内联 style
+  [PASS] 不残留两张涉事金额标题
+  [PASS] 包含改写后的两张标题
+[verify-static] OK 8 checks
+EXIT=0

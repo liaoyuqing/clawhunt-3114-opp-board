@@ -27,7 +27,7 @@ export const SEED_OPPORTUNITIES: Opportunity[] = [
   },
   {
     id: 'OPP-2408',
-    title: 'A 轮融资 5000 万，寻产业资本领投',
+    title: 'A 轮融资进行中，寻产业资本领投',
     demandOrg: '启元新材',
     supplyOrg: null,
     demandType: 'financing',
@@ -126,7 +126,7 @@ export const SEED_OPPORTUNITIES: Opportunity[] = [
   },
   {
     id: 'OPP-2381',
-    title: '新材料产线扩产融资 1.2 亿',
+    title: '新材料产线扩产，寻长期资本支持',
     demandOrg: '启元新材',
     supplyOrg: '磐石资本',
     demandType: 'financing',

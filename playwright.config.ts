@@ -1,12 +1,12 @@
 import { defineConfig } from '@playwright/test';
 
 /**
- * 端到端用例跑生产构建产物（vite preview），而不是 dev server：
- * 1) 证据对应真正交付的 dist 产物；2) 避免 Vite 文件监听在 Windows 上被
- * 编辑器的临时文件触发 EBUSY 而中断测试。
+ * 端到端用例跑生产构建产物（vite preview 静态服务 site/），而不是 dev server：
+ * 1) 证据对应真正交付的 site/index.html；2) 避免 Vite 文件监听在 Windows 上被
+ * 编辑器的临时文件触发 EBUSY 而中断测试。file:// 直开由 e2e/static-html.spec.ts 单独验证。
  */
-const PORT = 4416;
-const BASE_URL = `http://127.0.0.1:${PORT}`;
+export const PREVIEW_PORT = 4416;
+const BASE_URL = `http://127.0.0.1:${PREVIEW_PORT}`;
 
 export default defineConfig({
   testDir: './e2e',
@@ -25,9 +25,9 @@ export default defineConfig({
     screenshot: 'off',
   },
   webServer: {
-    command: `npm run build && npm run preview -- --port ${PORT} --strictPort`,
+    command: `npm run build && npm run preview -- --port ${PREVIEW_PORT} --strictPort`,
     url: BASE_URL,
-    reuseExistingServer: true,
+    reuseExistingServer: false,
     timeout: 180_000,
     stdout: 'ignore',
     stderr: 'pipe',

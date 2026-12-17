@@ -1,2 +1,3 @@
-﻿# cmd: npx tsc -b --pretty false
+# cmd: npx tsc -b --pretty false
+
 EXIT=0
